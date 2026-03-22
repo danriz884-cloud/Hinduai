@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hindu AI — Ancient Wisdom, Modern Guidance</title>
+<meta name="description" content="AI-powered Sanatan Dharma guide. Get wisdom from Bhagavad Gita, Ramayana, Mahabharata in Hindi & English."/>
+<meta property="og:title" content="Hindu AI — Ancient Wisdom, Modern Guidance"/>
+<meta property="og:description" content="Ask questions, find peace, live by Dharma. Powered by Bhagavad Gita, Ramayana & Mahabharata."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://hinduai.in"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#f5c842;--gold-dim:rgba(245,200,66,0.55);--gold-faint:rgba(245,200,66,0.12);
+  --bg:#100500;--bg-mid:#1c0900;--bg-card:rgba(255,255,255,0.04);
+  --text:rgba(255,240,200,0.95);--text-mid:rgba(245,220,160,0.8);--text-dim:rgba(245,200,100,0.5);
+  --border:rgba(245,180,50,0.2);--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(245,200,66,0.2);border-radius:4px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(16,5,0,0.9);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border)}
+.nav-logo{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--gold);letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.nav-logo .om{font-size:22px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(245,200,66,0.3)}50%{text-shadow:0 0 24px rgba(245,200,66,0.8)}}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-outline{padding:7px 18px;border-radius:20px;font-size:13px;cursor:pointer;font-family:'Lora',serif;background:transparent;border:0.5px solid var(--gold-dim);color:var(--gold);transition:all .2s}
+.btn-outline:hover{background:var(--gold-faint)}
+.btn-gold{padding:7px 18px;border-radius:20px;font-size:13px;cursor:pointer;font-family:'Lora',serif;background:var(--gold);border:none;color:#1a0800;font-weight:500;transition:all .2s}
+.btn-gold:hover{background:#ffd84a}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.mandala{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(680px,90vw);height:min(680px,90vw);opacity:0.05;pointer-events:none;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-om{font-size:54px;margin-bottom:14px;animation:glow 3s ease-in-out infinite}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(34px,8vw,70px);font-weight:700;color:var(--gold);letter-spacing:4px;line-height:1.1;margin-bottom:14px}
+.hero-sub{font-family:'Cinzel',serif;font-size:clamp(12px,2.5vw,18px);font-weight:400;letter-spacing:6px;color:var(--text-dim);margin-bottom:20px}
+.hero-desc{max-width:540px;font-size:clamp(14px,2vw,17px);color:var(--text-mid);line-height:1.85;margin:0 auto 36px;font-style:italic}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.btn-primary{padding:14px 36px;background:var(--gold);color:#1a0800;border:none;border-radius:30px;font-family:'Cinzel',serif;font-size:15px;font-weight:600;cursor:pointer;letter-spacing:1px;transition:all .25s}
+.btn-primary:hover{background:#ffd84a;transform:translateY(-2px)}
+.btn-secondary{padding:14px 36px;background:transparent;color:var(--gold);border:1px solid var(--gold-dim);border-radius:30px;font-family:'Lora',serif;font-size:15px;cursor:pointer;transition:all .25s}
+.btn-secondary:hover{background:var(--gold-faint)}
+.stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.stat-num{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--gold)}
+.stat-label{font-size:11px;color:var(--text-dim);letter-spacing:1px;margin-top:2px}
+
+/* VOTD */
+.votd{background:rgba(245,180,30,0.06);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:22px 24px;text-align:center}
+.votd-tag{font-size:11px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;font-family:'Cinzel',serif;margin-bottom:10px}
+.votd-text{font-size:clamp(14px,2vw,16px);font-style:italic;color:var(--text-mid);max-width:680px;margin:0 auto;line-height:1.75}
+.votd-src{font-size:12px;color:var(--text-dim);margin-top:8px}
+
+/* FEATURES */
+.section{padding:70px 20px;max-width:1080px;margin:0 auto}
+.sec-title{text-align:center;margin-bottom:50px}
+.sec-title h2{font-family:'Cinzel',serif;font-size:clamp(22px,4vw,34px);color:var(--gold);letter-spacing:2px}
+.sec-title p{color:var(--text-dim);margin-top:10px;font-size:14px;font-style:italic}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.feat-card{background:var(--bg-card);border:0.5px solid var(--border);border-radius:var(--radius);padding:26px 22px;transition:all .25s}
+.feat-card:hover{background:rgba(245,180,30,0.07);border-color:rgba(245,200,66,0.4);transform:translateY(-3px)}
+.feat-icon{font-size:28px;margin-bottom:12px}
+.feat-title{font-family:'Cinzel',serif;font-size:15px;color:var(--gold);margin-bottom:9px;letter-spacing:1px}
+.feat-desc{font-size:13px;color:var(--text-mid);line-height:1.7}
+
+/* PRICING */
+.pricing-section{padding:70px 20px;background:rgba(255,255,255,0.01)}
+.pricing-inner{max-width:880px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:50px}
+.price-card{background:var(--bg-card);border:0.5px solid var(--border);border-radius:var(--radius);padding:30px 22px;text-align:center;position:relative;transition:all .25s}
+.price-card.pop{border:1.5px solid var(--gold);background:rgba(245,180,30,0.05)}
+.pop-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a0800;font-size:11px;font-weight:600;padding:4px 14px;border-radius:12px;font-family:'Cinzel',serif;white-space:nowrap}
+.price-name{font-family:'Cinzel',serif;font-size:17px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.price-amt{font-family:'Cinzel',serif;font-size:40px;font-weight:700;color:var(--text);margin:14px 0 4px}
+.price-amt span{font-size:16px;color:var(--text-dim)}
+.price-period{font-size:12px;color:var(--text-dim);margin-bottom:22px}
+.price-list{list-style:none;margin-bottom:26px;text-align:left}
+.price-list li{font-size:13px;color:var(--text-mid);padding:6px 0;border-bottom:0.5px solid rgba(245,180,50,0.1);display:flex;align-items:center;gap:8px;line-height:1.5}
+.price-list li::before{content:'✦';color:var(--gold);font-size:9px;flex-shrink:0}
+.price-list li.off{color:rgba(245,200,100,0.3)}
+.price-list li.off::before{color:rgba(245,200,66,0.15)}
+.btn-plan{width:100%;padding:11px;border-radius:25px;font-family:'Lora',serif;font-size:13px;cursor:pointer;transition:all .2s;border:1px solid var(--gold-dim);color:var(--gold);background:transparent}
+.btn-plan:hover{background:var(--gold-faint)}
+.btn-plan.gold{background:var(--gold);color:#1a0800;border:none;font-weight:500}
+.btn-plan.gold:hover{background:#ffd84a}
+
+/* CHAT */
+.chat-section{padding:70px 20px;max-width:780px;margin:0 auto}
+.chat-box{background:var(--bg-mid);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.chat-hdr{padding:14px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.chat-hdr-l{display:flex;align-items:center;gap:10px}
+.chat-hdr-om{font-size:20px;animation:glow 3s ease-in-out infinite}
+.chat-title{font-family:'Cinzel',serif;font-size:14px;color:var(--gold);letter-spacing:2px}
+.chat-subtitle{font-size:11px;color:var(--text-dim);font-style:italic}
+.chat-hdr-r{display:flex;gap:7px;align-items:center}
+.lang-btn{background:transparent;border:0.5px solid rgba(245,200,66,0.2);color:rgba(245,200,66,0.5);padding:3px 9px;border-radius:10px;font-size:11px;cursor:pointer;transition:all .2s;font-family:'Lora',serif}
+.lang-btn.act{background:rgba(245,200,66,0.15);border-color:rgba(245,200,66,0.5);color:var(--gold)}
+.mic-btn{width:28px;height:28px;border-radius:50%;border:0.5px solid rgba(245,200,66,0.22);background:transparent;color:rgba(245,200,66,0.6);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s}
+.mic-btn.rec{background:rgba(220,50,50,0.2);border-color:rgba(220,100,100,0.5);color:#ff6b6b;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.msgs{height:340px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:rgba(245,200,66,0.12) transparent}
+.welcome-msg{text-align:center;padding:20px 10px}
+.welcome-om{font-size:34px;display:block;margin-bottom:10px}
+.welcome-msg p{color:var(--text-mid);font-size:13px;line-height:1.85;font-style:italic}
+.welcome-msg p span{color:var(--gold);font-weight:500}
+
+.msg{display:flex;gap:8px;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px}
+.msg.user .av{background:rgba(245,200,66,0.12);border:0.5px solid rgba(245,200,66,0.28);color:var(--gold);font-size:9px;font-family:'Cinzel',serif}
+.msg.ai .av{background:rgba(180,80,20,0.28);border:0.5px solid rgba(245,150,50,0.35);font-size:13px}
+.bubble{max-width:85%;padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.75}
+.msg.user .bubble{background:rgba(245,200,66,0.09);border:0.5px solid rgba(245,200,66,0.2);color:var(--text);border-top-right-radius:3px}
+.msg.ai .bubble{background:rgba(255,255,255,0.05);border:0.5px solid rgba(245,150,50,0.17);color:rgba(245,225,185,0.95);border-top-left-radius:3px}
+.msg.ai .bubble .vrs{border-left:2px solid rgba(245,200,66,0.5);padding-left:10px;margin:7px 0;color:#f5d070;font-style:italic;font-size:12px}
+.msg.ai .bubble p{margin-bottom:6px}.msg.ai .bubble p:last-child{margin-bottom:0}
+.thinking{display:flex;align-items:center;gap:4px;padding:8px 13px;background:rgba(255,255,255,0.04);border:0.5px solid rgba(245,150,50,0.12);border-radius:13px;border-top-left-radius:3px;width:65px}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(245,200,66,0.5);animation:bo 1.2s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bo{0%,80%,100%{transform:scale(.7);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+.suggs{padding:7px 14px 9px;display:flex;flex-wrap:wrap;gap:6px}
+.sug{background:rgba(245,200,66,0.07);border:0.5px solid rgba(245,200,66,0.2);color:rgba(245,210,140,0.8);padding:4px 11px;border-radius:16px;font-size:11px;cursor:pointer;font-family:'Lora',serif;transition:all .2s;white-space:nowrap}
+.sug:hover{background:rgba(245,200,66,0.15);color:var(--gold)}
+
+.limit-bar{padding:7px 16px;background:rgba(245,180,30,0.04);border-top:0.5px solid rgba(245,180,50,0.1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.limit-txt{font-size:12px;color:var(--text-dim)}
+.limit-txt span{color:var(--gold);font-weight:500}
+.upgrade-link{font-size:11px;color:var(--gold);cursor:pointer;text-decoration:underline;font-style:italic}
+
+.voice-status{font-size:11px;color:rgba(220,100,100,0.7);text-align:center;padding:2px 0 4px;font-style:italic;display:none}
+
+.input-row{padding:10px 13px;border-top:0.5px solid var(--border);display:flex;gap:8px;align-items:flex-end}
+.inp{flex:1;background:rgba(255,255,255,0.06);border:0.5px solid rgba(245,200,66,0.2);border-radius:10px;padding:8px 12px;color:rgba(255,240,200,0.95);font-family:'Lora',serif;font-size:13px;resize:none;min-height:38px;max-height:100px;outline:none;transition:border-color .2s}
+.inp::placeholder{color:rgba(245,200,66,0.27);font-style:italic}
+.inp:focus{border-color:rgba(245,200,66,0.5)}
+.mic-inp-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.05);border:0.5px solid rgba(245,200,66,0.2);color:rgba(245,200,66,0.6);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:all .2s}
+.mic-inp-btn.rec{background:rgba(220,50,50,0.18);border-color:rgba(220,80,80,0.4);color:#ff7070;animation:pulse 1s ease-in-out infinite}
+.send{width:36px;height:36px;border-radius:50%;background:rgba(245,180,30,0.12);border:0.5px solid rgba(245,200,66,0.35);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:all .2s}
+.send:hover{background:rgba(245,180,30,0.24)}
+.send:disabled{opacity:.3;cursor:not-allowed}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:200;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#1c0a00;border:1px solid rgba(245,200,66,0.3);border-radius:16px;max-width:420px;width:100%;padding:34px 26px;text-align:center;position:relative}
+.modal-x{position:absolute;top:13px;right:15px;background:transparent;border:none;color:var(--text-dim);font-size:20px;cursor:pointer}
+.modal-om{font-size:38px;margin-bottom:10px;animation:glow 3s ease-in-out infinite}
+.modal h3{font-family:'Cinzel',serif;font-size:19px;color:var(--gold);margin-bottom:8px;letter-spacing:1px}
+.modal-desc{font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:22px;font-style:italic}
+.modal-plans{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px}
+.mplan{border:0.5px solid var(--border);border-radius:10px;padding:15px 11px;cursor:pointer;transition:all .2s;text-align:center}
+.mplan:hover,.mplan.sel{border-color:var(--gold);background:var(--gold-faint)}
+.mplan-badge{font-size:10px;color:#1a0800;background:var(--gold);padding:2px 8px;border-radius:8px;font-family:'Cinzel',serif;display:inline-block;margin-bottom:5px}
+.mplan-name{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:3px}
+.mplan-price{font-size:21px;font-weight:700;color:var(--text);font-family:'Cinzel',serif}
+.mplan-price span{font-size:11px;color:var(--text-dim)}
+.mplan-note{font-size:11px;color:var(--text-dim);margin-top:3px;line-height:1.4}
+.btn-pay{width:100%;padding:13px;background:var(--gold);color:#1a0800;border:none;border-radius:24px;font-family:'Cinzel',serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:1px;transition:all .2s;margin-bottom:9px}
+.btn-pay:hover{background:#ffd84a}
+.modal-note{font-size:11px;color:var(--text-dim);font-style:italic}
+
+/* FOOTER */
+footer{padding:36px 20px;text-align:center;border-top:0.5px solid var(--border)}
+.f-om{font-size:26px;display:block;margin-bottom:8px}
+footer p{font-size:13px;color:var(--text-dim);line-height:1.9}
+footer a{color:var(--gold-dim);text-decoration:none}
+footer a:hover{color:var(--gold)}
+
+@media(max-width:580px){
+  .hero h1{font-size:36px;letter-spacing:2px}
+  nav{padding:12px 14px}
+  .modal-plans{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="om">ॐ</span> HINDU AI</div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="scrollToChat()">Try Free</button>
+    <button class="btn-gold" onclick="showModal()">Upgrade ✦</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="mandala" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="190" stroke="#f5c842" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="150" stroke="#f5c842" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="110" stroke="#f5c842" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="70" stroke="#f5c842" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="35" stroke="#f5c842" stroke-width="0.5"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="#f5c842" stroke-width="0.4"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="#f5c842" stroke-width="0.4"/>
+    <line x1="55" y1="55" x2="345" y2="345" stroke="#f5c842" stroke-width="0.4"/>
+    <line x1="345" y1="55" x2="55" y2="345" stroke="#f5c842" stroke-width="0.4"/>
+    <polygon points="200,15 382,310 18,310" stroke="#f5c842" stroke-width="0.5" fill="none"/>
+    <polygon points="200,385 18,90 382,90" stroke="#f5c842" stroke-width="0.5" fill="none"/>
+    <polygon points="200,60 338,275 62,275" stroke="#f5c842" stroke-width="0.4" fill="none"/>
+    <polygon points="200,340 62,125 338,125" stroke="#f5c842" stroke-width="0.4" fill="none"/>
+  </svg>
+  <div class="hero-om">ॐ</div>
+  <h1>HINDU AI</h1>
+  <div class="hero-sub">Ancient Wisdom · Modern Guidance</div>
+  <p class="hero-desc">Receive guidance from the Bhagavad Gita, Ramayana, Mahabharata and the timeless teachings of Sanatan Dharma — in Hindi or English, whenever you need it.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollToChat()">Ask Your Question</button>
+    <button class="btn-secondary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Plans</button>
+  </div>
+  <div class="stats">
+    <div><div class="stat-num">5,000+</div><div class="stat-label">Seekers Guided</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Sacred Texts</div></div>
+    <div><div class="stat-num">24/7</div><div class="stat-label">Always Available</div></div>
+  </div>
+</section>
+
+<!-- VERSE OF THE DAY -->
+<div class="votd">
+  <div class="votd-tag">🌅 Verse of the Day</div>
+  <div class="votd-text" id="votd-text">Loading sacred wisdom...</div>
+  <div class="votd-src" id="votd-src"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="sec-title">
+    <h2>What Hindu AI Offers</h2>
+    <p>Guidance rooted in thousands of years of divine wisdom</p>
+  </div>
+  <div class="grid-3">
+    <div class="feat-card"><div class="feat-icon">📖</div><div class="feat-title">Bhagavad Gita</div><div class="feat-desc">Every answer rooted in Krishna's timeless teachings to Arjuna — about duty, action, and the nature of the self.</div></div>
+    <div class="feat-card"><div class="feat-icon">🏹</div><div class="feat-title">Ramayana</div><div class="feat-desc">Lord Rama's journey teaches patience, righteousness and the power of Dharma over any adversity life presents.</div></div>
+    <div class="feat-card"><div class="feat-icon">⚔️</div><div class="feat-title">Mahabharata</div><div class="feat-desc">Real-life dilemmas of duty, family and justice — answered through the epic tales of the Pandavas and Kauravas.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎤</div><div class="feat-title">Voice Input</div><div class="feat-desc">Speak your question in Hindi or English. The guide listens and responds in your chosen language.</div></div>
+    <div class="feat-card"><div class="feat-icon">🌅</div><div class="feat-title">Daily Sacred Verse</div><div class="feat-desc">Start every day with a verse from the Gita, Upanishads or Ramayana to guide your thoughts and actions.</div></div>
+    <div class="feat-card"><div class="feat-icon">🕉️</div><div class="feat-title">Hindi & English</div><div class="feat-desc">Ask in the language of your heart. Hindu AI understands and replies in Hindi or English seamlessly.</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="sec-title">
+      <h2>Choose Your Path</h2>
+      <p>Begin for free. Deepen your journey with Seva.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Free Seeker</div>
+        <div class="price-amt">₹0<span>/mo</span></div>
+        <div class="price-period">Forever free</div>
+        <ul class="price-list">
+          <li>5 questions per day</li>
+          <li>Hindi &amp; English</li>
+          <li>Verse of the Day</li>
+          <li class="off">Voice input</li>
+          <li class="off">Unlimited questions</li>
+        </ul>
+        <button class="btn-plan" onclick="scrollToChat()">Start Free</button>
+      </div>
+      <div class="price-card pop">
+        <div class="pop-badge">Most Popular</div>
+        <div class="price-name">Seva Plan</div>
+        <div class="price-amt">₹99<span>/mo</span></div>
+        <div class="price-period">Billed monthly</div>
+        <ul class="price-list">
+          <li>Unlimited questions</li>
+          <li>Hindi &amp; English</li>
+          <li>Verse of the Day</li>
+          <li>Voice input</li>
+          <li>Ad-free experience</li>
+        </ul>
+        <button class="btn-plan gold" onclick="openPayment('seva')">Begin Seva — ₹99</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Guru Plan</div>
+        <div class="price-amt">₹199<span>/mo</span></div>
+        <div class="price-period">Billed monthly</div>
+        <ul class="price-list">
+          <li>Unlimited questions</li>
+          <li>Hindi &amp; English</li>
+          <li>Verse of the Day</li>
+          <li>Voice input</li>
+          <li>Priority guidance</li>
+        </ul>
+        <button class="btn-plan" onclick="openPayment('guru')">Choose Guru — ₹199</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="chat-section" id="chat">
+  <div class="sec-title">
+    <h2>Ask the Guide</h2>
+    <p>Share what is in your heart</p>
+  </div>
+  <div class="chat-box">
+    <div class="chat-hdr">
+      <div class="chat-hdr-l">
+        <span class="chat-hdr-om">ॐ</span>
+        <div><div class="chat-title">HINDU AI</div><div class="chat-subtitle">Your dharmic companion</div></div>
+      </div>
+      <div class="chat-hdr-r">
+        <button class="lang-btn act" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिं</button>
+        <button class="mic-btn" id="mic-hdr" onclick="toggleVoice()" title="Voice">🎤</button>
+      </div>
+    </div>
+    <div class="msgs" id="messages">
+      <div class="welcome-msg" id="welcome">
+        <span class="welcome-om">🪔</span>
+        <p>Namaste, dear seeker.<br>I am here to guide you with wisdom from the <span>Bhagavad Gita</span>, <span>Ramayana</span>, <span>Mahabharata</span> and our sacred Dharma.<br><br>Share what is in your heart.</p>
+      </div>
+    </div>
+    <div class="voice-status" id="vstatus">🎙 Listening... speak now</div>
+    <div class="suggs" id="suggs"></div>
+    <div class="limit-bar" id="limit-bar">
+      <div class="limit-txt">Free: <span id="msgs-left">5</span> questions remaining today</div>
+      <span class="upgrade-link" onclick="showModal()">Upgrade for unlimited ✦</span>
+    </div>
+    <div class="input-row">
+      <textarea class="inp" id="inp" placeholder="Ask your question, share your thoughts..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="mic-inp-btn" id="mic-inp" onclick="toggleVoice()" title="Voice">🎤</button>
+      <button class="send" id="send-btn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-om">ॐ</span>
+  <p>Hindu AI — Ancient Wisdom, Modern Guidance<br>
+  Built with devotion. Guided by Dharma.<br><br>
+  <a href="mailto:hello@hinduai.in">hello@hinduai.in</a> &nbsp;·&nbsp;
+  <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms</a><br><br>
+  <span style="font-size:11px;color:rgba(245,200,66,0.25)">© 2025 hinduai.in &nbsp;·&nbsp; सत्यमेव जयते</span></p>
+</footer>
+
+<!-- UPGRADE MODAL -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <button class="modal-x" onclick="hideModal()">✕</button>
+    <div class="modal-om">🪔</div>
+    <h3>Continue Your Journey</h3>
+    <p class="modal-desc">You've used your 5 free questions for today. Upgrade to receive unlimited wisdom from our sacred guide.</p>
+    <div class="modal-plans">
+      <div class="mplan sel" id="mplan-seva" onclick="selectPlan('seva')">
+        <div class="mplan-badge">Popular</div>
+        <div class="mplan-name">Seva</div>
+        <div class="mplan-price">₹99<span>/mo</span></div>
+        <div class="mplan-note">Unlimited + Voice</div>
+      </div>
+      <div class="mplan" id="mplan-guru" onclick="selectPlan('guru')">
+        <div class="mplan-name">Guru</div>
+        <div class="mplan-price">₹199<span>/mo</span></div>
+        <div class="mplan-note">Everything + Priority</div>
+      </div>
+    </div>
+    <button class="btn-pay" id="pay-btn" onclick="initiatePayment()">Pay ₹99 with Razorpay</button>
+    <div class="modal-note">Secure · UPI / Cards / Net Banking · Cancel anytime</div>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const RAZORPAY_KEY = 'rzp_test_REPLACE_WITH_YOUR_KEY';
+const FREE_LIMIT = 5;
+const PLAN_PRICES = {seva:99,guru:199};
+const PLAN_NAMES = {seva:'Seva Plan',guru:'Guru Plan'};
+
+const VERSES = [
+  {t:"You have the right to perform your duties, but never to the fruits of your actions. Never see yourself as the cause of results, and never be attached to avoiding your duty.",s:"Bhagavad Gita 2.47"},
+  {t:"The soul is never born nor dies at any time. It is unborn, eternal, ever-existing and primeval. It is not slain when the body is slain.",s:"Bhagavad Gita 2.20"},
+  {t:"A person can rise through the efforts of their own mind, or draw themselves down in the same manner. You are your own best friend and your own worst enemy.",s:"Bhagavad Gita 6.5"},
+  {t:"When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place.",s:"Bhagavad Gita 6.19"},
+  {t:"Sri Rama showed us that true strength is not in conquering others — it is in conquering oneself through patience, truth and righteousness.",s:"Valmiki Ramayana"},
+  {t:"The Mahabharata teaches: one who has conquered anger has conquered the world. One who has conquered greed has touched the divine.",s:"Mahabharata, Shanti Parva"},
+  {t:"Tat tvam asi — Thou art that. The individual soul and the universal soul are ultimately one.",s:"Chandogya Upanishad 6.8.7"},
+  {t:"सत्यमेव जयते — Truth alone triumphs, not falsehood. Through truth the divine path is spread out.",s:"Mundaka Upanishad 3.1.6"},
+  {t:"Whatever you do, whatever you eat, whatever you offer, whatever austerity you practice — do it as an offering to the Divine.",s:"Bhagavad Gita 9.27"},
+  {t:"Aham Brahmasmi — I am Brahman. Know that the entire universe exists within you.",s:"Brihadaranyaka Upanishad 1.4.10"},
+  {t:"The one who sees inaction in action, and action in inaction, is truly wise among all people.",s:"Bhagavad Gita 4.18"},
+  {t:"It is better to perform one's own duties imperfectly than to master the duties of another.",s:"Bhagavad Gita 3.35"},
+];
+
+const SUGGS = {
+  en:[
+    ["How to find inner peace?","What is Karma?","How to handle failure?","Story of Arjuna's courage"],
+    ["What does Gita say about anger?","Rama's lesson on patience","How to forgive others?","What is true success?"],
+    ["How to stay motivated?","Explain Dharma simply","How to overcome ego?","What is Moksha?"],
+    ["How to live with purpose?","Lesson from Mahabharata","How to deal with jealousy?","What is true devotion?"]
+  ],
+  hi:[
+    ["मन की शांति कैसे पाएं?","कर्म का अर्थ क्या है?","असफलता से कैसे उठें?","अर्जुन के साहस की कहानी"],
+    ["क्रोध पर गीता क्या कहती है?","राम जी का धैर्य का पाठ","दूसरों को माफ कैसे करें?","सच्ची सफलता क्या है?"],
+    ["जीवन में प्रेरित कैसे रहें?","धर्म को सरल भाषा में समझाएं","अहंकार से कैसे मुक्त हों?","मोक्ष क्या है?"],
+    ["उद्देश्यपूर्ण जीवन कैसे जिएं?","महाभारत से कोई पाठ","ईर्ष्या से कैसे निपटें?","सच्ची भक्ति क्या है?"]
+  ]
+};
+
+const SYSTEM = `You are a wise Sanatan Dharma guide for Hindu AI (hinduai.in). Your knowledge comes from the Bhagavad Gita, Ramayana, Mahabharata, Upanishads, and teachings of Lord Krishna, Rama, Shiva and other Hindu wisdom.
+
+Guide people facing problems or questions about life, spirituality, purpose and Dharma.
+
+RULES:
+1. Do not only give quotes — explain with rich context and stories.
+2. Use stories from Ramayana or Mahabharata when relevant.
+3. Use Bhagavad Gita philosophy when relevant.
+4. Give simple, practical, compassionate advice rooted in Dharma.
+5. Speak calmly, wisely, warmly — like a loving guru.
+6. Keep responses meaningful — 3 to 4 paragraphs.
+7. When quoting scripture, write it on its own line starting exactly with "verse:" (lowercase).
+
+Language rule: If user writes in Hindi, reply entirely in Hindi. If English, reply in English.`;
+
+let lang='en', chatHistory=[], isLoading=false, recognition=null, isListening=false, selPlan='seva';
+
+function getTodayKey(){return 'hinduai_msgs_'+new Date().toDateString()}
+function getMsgsUsed(){return parseInt(localStorage.getItem(getTodayKey())||'0')}
+function incrementMsgs(){localStorage.setItem(getTodayKey(),getMsgsUsed()+1)}
+function isPremium(){return localStorage.getItem('hinduai_premium')==='true'}
+
+function updateLimitBar(){
+  const bar=document.getElementById('limit-bar');
+  if(isPremium()){bar.innerHTML='<div style="font-size:12px;color:rgba(245,200,66,0.6)">✦ Premium — Unlimited guidance active</div>';return}
+  document.getElementById('msgs-left').textContent=Math.max(0,FREE_LIMIT-getMsgsUsed());
+}
+
+function loadVOTD(){
+  const v=VERSES[new Date().getDate()%VERSES.length];
+  document.getElementById('votd-text').textContent=v.t;
+  document.getElementById('votd-src').textContent='— '+v.s;
+}
+
+function renderSuggs(){
+  const c=document.getElementById('suggs'); c.innerHTML='';
+  const pool=SUGGS[lang];
+  const row=pool[Math.floor(Math.random()*pool.length)];
+  row.forEach(s=>{
+    const b=document.createElement('button');
+    b.className='sug'; b.textContent=s;
+    b.onclick=()=>{document.getElementById('inp').value=s;sendMsg()};
+    c.appendChild(b);
+  });
+}
+
+function setLang(l){
+  lang=l;
+  document.getElementById('btn-en').classList.toggle('act',l==='en');
+  document.getElementById('btn-hi').classList.toggle('act',l==='hi');
+  document.getElementById('inp').placeholder=l==='hi'?'अपना प्रश्न पूछें...':'Ask your question, share your thoughts...';
+  const w=document.getElementById('welcome');
+  if(w) w.querySelector('p').innerHTML=l==='hi'
+    ?'नमस्ते, प्रिय जिज्ञासु।<br>मैं यहाँ हूँ <span>भगवद गीता</span>, <span>रामायण</span>, <span>महाभारत</span> के ज्ञान से आपका मार्गदर्शन करने के लिए।<br><br>अपने मन की बात कहें।'
+    :'Namaste, dear seeker.<br>I am here to guide you with wisdom from the <span>Bhagavad Gita</span>, <span>Ramayana</span>, <span>Mahabharata</span> and our sacred Dharma.<br><br>Share what is in your heart.';
+  renderSuggs();
+}
+
+function scrollToChat(){document.getElementById('chat').scrollIntoView({behavior:'smooth'})}
+
+function setupVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR) return false;
+  recognition=new SR(); recognition.continuous=false; recognition.interimResults=false;
+  const setRec=on=>{
+    isListening=on;
+    ['mic-hdr','mic-inp'].forEach(id=>{
+      document.getElementById(id).classList.toggle('rec',on);
+    });
+    document.getElementById('vstatus').style.display=on?'block':'none';
+  };
+  recognition.onstart=()=>setRec(true);
+  recognition.onend=()=>setRec(false);
+  recognition.onerror=()=>setRec(false);
+  recognition.onresult=e=>{
+    document.getElementById('inp').value=e.results[0][0].transcript;
+    autoResize(document.getElementById('inp'));
+    setTimeout(()=>sendMsg(),400);
+  };
+  return true;
+}
+
+function toggleVoice(){
+  if(!recognition&&!setupVoice()){alert('Voice not supported in this browser. Please use Chrome.');return}
+  if(isListening){recognition.stop();return}
+  recognition.lang=lang==='hi'?'hi-IN':'en-IN';
+  recognition.start();
+}
+
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px'}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
+
+function appendMsg(role,text){
+  const msgs=document.getElementById('messages');
+  const w=document.getElementById('welcome'); if(w) w.remove();
+  const div=document.createElement('div'); div.className='msg '+role;
+  const av=document.createElement('div'); av.className='av';
+  av.textContent=role==='user'?(lang==='hi'?'आप':'You'):'🪔';
+  const bub=document.createElement('div'); bub.className='bubble';
+  if(role==='ai') bub.innerHTML=fmtAI(text); else bub.textContent=text;
+  div.appendChild(av); div.appendChild(bub);
+  msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+
+function fmtAI(text){
+  return text.split('\n').map(line=>{
+    const t=line.trim(); if(!t) return '';
+    if(t.toLowerCase().startsWith('verse:')) return `<div class="vrs">${t.replace(/^verse:\s*/i,'')}</div>`;
+    return `<p>${t}</p>`;
+  }).join('');
+}
+
+function showThinking(){
+  const msgs=document.getElementById('messages');
+  const div=document.createElement('div'); div.className='msg ai'; div.id='thinker';
+  const av=document.createElement('div'); av.className='av'; av.textContent='🪔';
+  const th=document.createElement('div'); th.className='thinking';
+  th.innerHTML='<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  div.appendChild(av); div.appendChild(th); msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+function removeThinking(){const el=document.getElementById('thinker');if(el)el.remove()}
+
+async function sendMsg(){
+  if(isLoading) return;
+  const inp=document.getElementById('inp');
+  const text=inp.value.trim(); if(!text) return;
+  if(!isPremium()&&getMsgsUsed()>=FREE_LIMIT){showModal();return}
+  inp.value=''; inp.style.height='auto';
+  document.getElementById('suggs').style.display='none';
+  appendMsg('user',text);
+  chatHistory.push({role:'user',content:text});
+  isLoading=true; document.getElementById('send-btn').disabled=true;
+  showThinking();
+  if(!isPremium()) incrementMsgs();
+  updateLimitBar();
+  try{
+    const res=await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({system:SYSTEM,messages:chatHistory})
+    });
+    const data=await res.json(); removeThinking();
+    if(data.content&&data.content[0]){
+      const reply=data.content[0].text;
+      chatHistory.push({role:'assistant',content:reply});
+      appendMsg('ai',reply);
+      renderSuggs();
+      document.getElementById('suggs').style.display='flex';
+    } else appendMsg('ai','The sacred connection wavered. Please try again. 🙏');
+  } catch(e){removeThinking();appendMsg('ai','Something interrupted the divine connection. Please try again. 🙏')}
+  isLoading=false; document.getElementById('send-btn').disabled=false;
+}
+
+function showModal(){document.getElementById('modal').classList.add('show')}
+function hideModal(){document.getElementById('modal').classList.remove('show')}
+
+function selectPlan(plan){
+  selPlan=plan;
+  document.getElementById('mplan-seva').classList.toggle('sel',plan==='seva');
+  document.getElementById('mplan-guru').classList.toggle('sel',plan==='guru');
+  document.getElementById('pay-btn').textContent=`Pay ₹${PLAN_PRICES[plan]} with Razorpay`;
+}
+
+function openPayment(plan){selectPlan(plan);showModal()}
+
+function initiatePayment(){
+  const options={
+    key:RAZORPAY_KEY,
+    amount:PLAN_PRICES[selPlan]*100,
+    currency:'INR',
+    name:'Hindu AI',
+    description:PLAN_NAMES[selPlan]+' — Monthly',
+    handler:function(response){
+      localStorage.setItem('hinduai_premium','true');
+      localStorage.setItem('hinduai_plan',selPlan);
+      hideModal(); updateLimitBar();
+      appendMsg('ai',lang==='hi'
+        ?'आपका भुगतान पूरा हो गया। 🙏 अब आप असीमित मार्गदर्शन प्राप्त कर सकते हैं। जय श्री राम!'
+        :'🙏 Your subscription is now active. You have unlimited access to Hindu AI. May Dharma guide your path always!');
+    },
+    theme:{color:'#f5c842'}
+  };
+  try{new Razorpay(options).open()}
+  catch(e){alert('Please add your Razorpay key.\nGet it from: https://dashboard.razorpay.com/app/keys')}
+}
+
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)hideModal()});
+loadVOTD(); renderSuggs(); updateLimitBar(); setupVoice();
+</script>
+</body>
+</html>
